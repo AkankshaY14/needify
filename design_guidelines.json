@@ -1,0 +1,169 @@
+{
+  "app_name": "Needify",
+  "personality": "1 iOS-Native Clean",
+  "personality_one_liner": "A clean, content-first, native-feeling social marketplace that makes finding and offering odd jobs feel as effortless as browsing Instagram.",
+  "color": {
+    "surface": "#FFFFFF",
+    "onSurface": "#1C1C1E",
+    "surfaceSecondary": "#F2F2F7",
+    "onSurfaceSecondary": "#3A3A3C",
+    "surfaceTertiary": "#E5E5EA",
+    "onSurfaceTertiary": "#8E8E93",
+    "surfaceInverse": "#1C1C1E",
+    "onSurfaceInverse": "#FFFFFF",
+    "brand": "#1C1C1E",
+    "brandPrimary": "#1C1C1E",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#3A3A3C",
+    "onBrandSecondary": "#FFFFFF",
+    "brandTertiary": "#E5E5EA",
+    "onBrandTertiary": "#1C1C1E",
+    "success": "#34C759",
+    "onSuccess": "#FFFFFF",
+    "warning": "#FF9500",
+    "onWarning": "#FFFFFF",
+    "error": "#FF3B30",
+    "onError": "#FFFFFF",
+    "info": "#0A84FF",
+    "onInfo": "#FFFFFF",
+    "border": "#E5E5EA",
+    "borderStrong": "#C7C7CC",
+    "divider": "#E5E5EA"
+  },
+  "typography": {
+    "displayFontFamily": "Geist",
+    "textFontFamily": "Geist",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous Apple-native padding. Content must not hit screen edges without at least 16pt margin. No unnecessary empty halves.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": 1,
+  "navigation": "bottom_tabs",
+  "icon_set": "Feather",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Use glassmorphism on the bottom tab bar.",
+      "Use glassmorphism on the top sticky header when feed content scrolls beneath it."
+    ],
+    "dont's": [
+      "Do not use glassmorphism on post cards or feed items."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Splash",
+      "purpose": "A pristine entry point with a centered black Needify logo on a white background.",
+      "states": {
+        "loading": "Centered logo fade-in.",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Flex 1 center aligned. Just the text 'Needify' in a bold, clean font or the logo, perfectly centered. No other UI."
+    },
+    {
+      "name": "Home Feed",
+      "purpose": "Instagram-style vertical scrolling feed of job posts.",
+      "states": {
+        "loading": "Skeleton cards mimicking posts.",
+        "empty": "Illustration + 'No jobs found. Be the first to post!'",
+        "error": "Failed to load feed + Retry button."
+      },
+      "layout": "Top App Bar with 'Needify' left-aligned and Messages icon right-aligned. Feed of Post Cards. Each Post Card: Top row (Avatar, Name, Time, Location). Middle: Post text (truncates with 'more...'). Optional media carousel. Bottom: A surfaceSecondary block displaying '₹ Price' in green, plus 'Apply via Message' action. Like/Comment icons below."
+    },
+    {
+      "name": "Create Post",
+      "purpose": "Frictionless form to ask for a service, featuring voice-to-text.",
+      "states": {
+        "loading": "Publishing post...",
+        "empty": "N/A",
+        "error": "Failed to post + Retry button."
+      },
+      "layout": "Large multiline text input taking upper half. A prominent 'Mic' floating button inside the text area for dictation. Below text: 'Translate' toggle. Action rows below: Add Photos, Location input, Price input (₹). Primary CTA 'Post Need' fixed at bottom."
+    },
+    {
+      "name": "Chat List",
+      "purpose": "Shows active conversations, separated by specific job posts.",
+      "states": {
+        "loading": "Skeleton list rows.",
+        "empty": "Illustration + 'No messages yet.'",
+        "error": "Failed to load chats."
+      },
+      "layout": "Standard list view. Each row shows User Avatar, Name, Job Title (as subtext indicating WHICH post this chat is about), and timestamp."
+    },
+    {
+      "name": "Chat Thread",
+      "purpose": "Direct messaging for a specific job post.",
+      "states": {
+        "loading": "Skeleton bubbles.",
+        "empty": "Start the conversation for this job.",
+        "error": "Failed to load messages."
+      },
+      "layout": "Header: Recipient Name. Below Header: A small, sticky 'Context Card' showing the Job Title and Price, so users know what job they are discussing. Main area: Chat bubbles (brandSecondary for user, surfaceSecondary for recipient). Bottom: Message input with send button."
+    },
+    {
+      "name": "Profile",
+      "purpose": "User identity and their active job listings.",
+      "states": {
+        "loading": "Skeleton profile header and grid.",
+        "empty": "No posts yet.",
+        "error": "Failed to load profile."
+      },
+      "layout": "Header with Avatar, Name, Bio, Follow/Unfollow button. Below: A toggle for 'Posts' and 'Reviews'. Grid or list of their past job posts."
+    }
+  ],
+  "images": {
+    "avatar_1": {
+      "url": "https://images.pexels.com/photos/31735315/pexels-photo-31735315.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "User avatar"
+    },
+    "avatar_2": {
+      "url": "https://images.pexels.com/photos/3228887/pexels-photo-3228887.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "User avatar"
+    },
+    "job_cleaning": {
+      "url": "https://images.unsplash.com/photo-1758272422189-b10f36fd4ddd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwyfHxob21lJTIwY2xlYW5pbmclMjBsaXZpbmclMjByb29tJTIwZG9tZXN0aWMlMjB3b3JrfGVufDB8fHx8MTc4MTE3MDc2OHww&ixlib=rb-4.1.0&q=85",
+      "alt": "Home cleaning job photo"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Adhere STRICTLY to the white splash screen with black Needify logo constraint.",
+    "Implement the Instagram-style feed with cards that highlight text content first, accompanied by optional photos.",
+    "The 'Voice-to-Text' mic button and 'Translate' option in the Create Post flow are critical UX requirements. Make them prominent.",
+    "For the messaging feature, ensure the job context is visible within the chat thread, as users might discuss multiple different jobs with the same person.",
+    "Do NOT use blues, purples, or indigo anywhere. Use iOS-like monochromatic palette with Apple Green for job prices/success.",
+    "Format job prices prominently with the ₹ symbol."
+  ]
+}
