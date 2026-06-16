@@ -1,0 +1,62 @@
+export const colors = {
+  surface: '#FFFFFF',
+  onSurface: '#1C1C1E',
+  surfaceSecondary: '#F2F2F7',
+  onSurfaceSecondary: '#3A3A3C',
+  surfaceTertiary: '#E5E5EA',
+  onSurfaceTertiary: '#8E8E93',
+  surfaceInverse: '#1C1C1E',
+  onSurfaceInverse: '#FFFFFF',
+  brand: '#1C1C1E',
+  brandPrimary: '#1C1C1E',
+  onBrandPrimary: '#FFFFFF',
+  brandSecondary: '#3A3A3C',
+  brandTertiary: '#E5E5EA',
+  success: '#34C759',
+  warning: '#FF9500',
+  error: '#FF3B30',
+  info: '#0A84FF',
+  border: '#E5E5EA',
+  borderStrong: '#C7C7CC',
+  divider: '#E5E5EA',
+};
+
+export const spacing = {
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  xxl: 32,
+  xxxl: 48,
+};
+
+export const radius = {
+  sm: 6,
+  md: 12,
+  lg: 20,
+  pill: 999,
+};
+
+export const font = {
+  sm: 12,
+  base: 14,
+  lg: 16,
+  xl: 20,
+  xxl: 24,
+};
+
+export const CATEGORIES = [
+  'All',
+  'Cleaning',
+  'Cooking',
+  'Driver',
+  'Plumbing',
+  'Electrical',
+  'Painting',
+  'Gardening',
+  'Tutoring',
+  'Delivery',
+  'Childcare',
+  'Other',
+];

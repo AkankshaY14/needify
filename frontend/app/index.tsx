@@ -1,30 +1,39 @@
-import { Text, View, StyleSheet, Image } from "react-native";
-
-const EXPO_PUBLIC_BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
+import { useEffect } from 'react';
+import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import { Redirect } from 'expo-router';
+import { useAuth } from '@/src/auth';
+import { colors } from '@/src/theme';
 
 export default function Index() {
-  console.log(EXPO_PUBLIC_BACKEND_URL, "EXPO_PUBLIC_BACKEND_URL");
+  const { user, loading } = useAuth();
 
-  return (
-    <View style={styles.container}>
-      <Image
-        source={require("../assets/images/app-image.png")}
-        style={styles.image}
-      />
-    </View>
-  );
+  useEffect(() => {
+    // splash logic handled by _layout
+  }, []);
+
+  if (loading) {
+    return (
+      <View style={styles.container} testID="splash-screen">
+        <Text style={styles.logo} testID="splash-logo">Needify</Text>
+        <ActivityIndicator color={colors.brand} style={{ marginTop: 24 }} />
+      </View>
+    );
+  }
+  if (user) return <Redirect href="/(tabs)" />;
+  return <Redirect href="/login" />;
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0c0c0c",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  image: {
-    width: "100%",
-    height: "100%",
-    resizeMode: "contain",
+  logo: {
+    fontSize: 44,
+    fontWeight: '800',
+    color: '#1C1C1E',
+    letterSpacing: -1,
   },
 });

@@ -1,0 +1,44 @@
+{
+  "summary": "Backend testing for Needify complete. 23/23 pytest cases passed against the public EXPO_BACKEND_URL. Coverage: dev-login auth (token + /auth/me + 401s), posts CRUD (create/get/list/search-q/category-filter/404), likes (idempotent toggle + counter + viewer-specific 'liked' flag), follow/unfollow (with self-follow guard + counts), profile update via PATCH /users/me, per-post chat isolation (CRITICAL: same user-pair + different post_id => distinct chat_ids verified explicitly; idempotent start-chat returns same id), chat messages with 403 access control for non-participants, GPT-4o-mini /translate returned proper Hindi Devanagari ('मुझे 1000 रुपये प्रति दिन के लिए एक सफाईकर्मी की जरूरत है।'), and Whisper-1 /transcribe (now returns text on multipart audio upload). One bug found and fixed: /api/transcribe was passing a string path to OpenAISpeechToText.transcribe, which litellm/openai-python rejected. Fixed by opening the temp file as a binary handle.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {
+        "endpoint": "POST /api/posts",
+        "issue": "Empty text is accepted (no validation on PostCreate.text being non-empty). Frontend should validate but server-side guard would be safer."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_needify_api.py",
+    "/app/backend/tests/conftest.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "No critical actions. Optional: add Pydantic validator to PostCreate to reject empty/whitespace-only text.",
+    "Optional: consider migrating from FastAPI @app.on_event hooks (deprecated) to lifespan context manager."
+  ],
+  "critical_code_review_comments": [
+    "_chat_id_for(user_a, user_b, post_id) builds chat id from post_id + sorted user pair => per-post-chat invariant is structurally enforced. Verified by test_per_post_chat_isolation.",
+    "WebSocket /api/ws/chat/{chat_id} validates session token existence + participant membership but does not re-check session.expires_at (TTL index handles cleanup, low risk).",
+    "/api/posts list pagination accepts negative skip/limit which would error from Mongo. Add bounds (skip>=0, limit between 1 and 50). Minor.",
+    "MongoDB _id is correctly excluded everywhere via projection {'_id': 0}.",
+    "All datetimes stored timezone-aware (now_utc()) and returned as ISO strings via _serialize_post."
+  ],
+  "updated_files": [
+    "/app/backend/server.py (fixed /api/transcribe: pass open(tmp_path,'rb') handle to stt.transcribe instead of string path)",
+    "/app/backend/tests/conftest.py (new)",
+    "/app/backend/tests/test_needify_api.py (new, 23 tests)"
+  ],
+  "success_rate": {"backend": "100% (23/23)", "frontend": "not tested (backend-only request)"},
+  "seed_data_creation": "Ephemeral test data: alice_<uuid8>, bob_<uuid8>, carol_<uuid8> users via /api/auth/dev-login; TEST_-prefixed posts. UUID suffixes ensure isolation across runs; no cleanup required.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use /app/backend/tests/test_needify_api.py as the regression suite. BASE_URL is taken from EXPO_BACKEND_URL or EXPO_PUBLIC_BACKEND_URL (frontend/.env actually uses EXPO_PUBLIC_BACKEND_URL). The per-post chat invariant test (TestChatsPerPost::test_per_post_chat_isolation) is the most business-critical case. Transcribe fix applied: server.py now opens the temp file as binary before passing to OpenAISpeechToText.transcribe."
+}
